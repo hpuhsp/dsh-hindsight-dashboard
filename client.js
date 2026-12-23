@@ -6,6 +6,25 @@ window.__ModuleLoader__.load({
     const NS = 'hindsightDashboard';
     const URL_PATH = '/hindsight-dashboard/url';
     const FALLBACK_URL = 'http://127.0.0.1:9999';
+    const TABS_KEY = 'dsh-hindsight-dashboard.browser-tabs.v1';
+
+    function loadTrackedTabs() {
+      try {
+        const raw = window.localStorage.getItem(TABS_KEY);
+        const parsed = raw ? JSON.parse(raw) : {};
+        return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {};
+      } catch {
+        return {};
+      }
+    }
+
+    function saveTrackedTabs(tabs) {
+      try {
+        window.localStorage.setItem(TABS_KEY, JSON.stringify(tabs));
+      } catch {
+        // Persistence is a convenience; the in-memory map still prevents duplicates this page load.
+      }
+    }
 
     const DICTS = {
       zh: { button: 'Hindsight 控制面板', short: 'Hindsight' },
@@ -38,12 +57,53 @@ window.__ModuleLoader__.load({
         h('circle', { cx: 22.2, cy: 20.1, r: 1.9, fill: 'currentColor' }));
     }
 
-    function makeButton(ctx, t, getUrl) {
+    function makeButton(ctx, t, getUrl, trackedTabs, rememberTab) {
       return function HindsightDashboardButton({ wide }) {
         const open = () => {
           const target = getUrl();
           try {
-            ctx.sidebarRight.openTab('browser', { params: { url: target } });
+            const right = ctx.sidebarRight;
+            const sessionId = right.mounted.getSnapshot();
+            const before = right.openTabs.getSnapshot();
+            const beforeIds = new Set(before.filter(tab => tab.kind === 'browser').map(tab => tab.tabId));
+            let existing;
+
+            if (sessionId && trackedTabs[sessionId]) {
+              existing = before.find(tab => tab.sessionId === sessionId
+                && tab.tabId === trackedTabs[sessionId]
+                && tab.kind === 'browser');
+              if (!existing) delete trackedTabs[sessionId];
+            }
+
+            // Replacing our own tab closes it in the same step as the fresh open:
+            // one tab per session, reloaded in place, never a growing stack of tabs.
+            right.openTab('browser', {
+              params: { url: target },
+              ...(existing ? { replaceTab: existing.tabId } : {}),
+            });
+
+            if (sessionId) {
+              const active = right.active();
+              if (active && active.kind === 'browser' && active.id && !beforeIds.has(active.id)) {
+                rememberTab(sessionId, active.id);
+                return;
+              }
+
+              // The layout store normally commits synchronously; if not, observe the
+              // inventory briefly to learn the id of the tab we just opened.
+              let attempts = 0;
+              const capture = () => {
+                const fresh = ctx.sidebarRight.openTabs.getSnapshot().find(tab => tab.sessionId === sessionId
+                  && tab.kind === 'browser'
+                  && !beforeIds.has(tab.tabId));
+                if (fresh) {
+                  rememberTab(sessionId, fresh.tabId);
+                } else if (++attempts < 20) {
+                  setTimeout(capture, 50);
+                }
+              };
+              setTimeout(capture, 0);
+            }
           } catch {
             // Browser disabled (Web profile or its row is off) or no right-sidebar session.
             try { window.open(target, '_blank', 'noopener,noreferrer'); } catch { /* popup blocked */ }
@@ -59,10 +119,10 @@ window.__ModuleLoader__.load({
             display: 'inline-flex',
             alignItems: 'center',
             justifyContent: 'center',
-            gap: 7,
-            minWidth: 32,
-            height: 32,
-            padding: wide ? '0 8px 0 2px' : 0,
+            gap: 6,
+            minWidth: 28,
+            height: 28,
+            padding: wide ? '0 6px 0 0' : 0,
             border: 0,
             borderRadius: 8,
             background: 'transparent',
@@ -78,18 +138,18 @@ window.__ModuleLoader__.load({
               display: 'inline-flex',
               alignItems: 'center',
               justifyContent: 'center',
-              width: 28,
-              height: 28,
+              width: 22,
+              height: 22,
               flex: '0 0 auto',
-              borderRadius: 8,
+              borderRadius: 6,
               background: 'linear-gradient(135deg, #1E2A78 0%, #2B5FE3 52%, #24B8C7 100%)',
               color: '#FFFFFF',
             },
-          }, h(Icon, { size: 24, accent: '#FFD28B' })),
+          }, h(Icon, { size: 20, accent: '#FFD28B' })),
           wide ? h('span', {
             style: {
               fontSize: 13,
-              fontWeight: 500,
+              fontWeight: 400,
               lineHeight: 1,
               color: 'var(--dsw-alias-label-primary)',
             },
@@ -102,6 +162,11 @@ window.__ModuleLoader__.load({
       apply(ctx) {
         ctx.effect(() => ctx.locale.register(NS, DICTS), 'hindsight-dashboard: locale');
         const t = ctx.locale.bind(NS);
+        const trackedTabs = loadTrackedTabs();
+        const rememberTab = (sessionId, tabId) => {
+          trackedTabs[sessionId] = tabId;
+          saveTrackedTabs(trackedTabs);
+        };
 
         // Fetch once at apply time so the click handler stays synchronous for the
         // window.open fallback (popup blockers reject opens after an await).
@@ -118,7 +183,7 @@ window.__ModuleLoader__.load({
           id: 'hindsight-dashboard',
           order: 20,
           label: () => t('button'),
-        }, makeButton(ctx, t, () => url)));
+        }, makeButton(ctx, t, () => url, trackedTabs, rememberTab)));
       },
     };
   },
