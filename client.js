@@ -42,25 +42,21 @@ window.__ModuleLoader__.load({
       return h('svg', {
         width: size,
         height: size,
-        // The same eye-and-memory-nodes mark as icon.svg, cropped to the glyph.
-        viewBox: '4 8.5 28 19',
+        // The same panel-and-trend mark as icon.svg, cropped to the glyph.
+        viewBox: '6 6 24 24',
         fill: 'none',
         'aria-hidden': true,
         style: { display: 'block' },
       },
+        h('rect', { x: 8.2, y: 8.4, width: 19.6, height: 19.2, rx: 4.4, stroke: 'currentColor', strokeWidth: 1.75 }),
         h('path', {
-          d: 'M5.6 18c2.5-4.9 7-7.6 12.4-7.6s9.9 2.7 12.4 7.6c-2.5 4.9-7 7.6-12.4 7.6S8.1 22.9 5.6 18Z',
+          d: 'M12.5 22.9l4.1-4.2 3.2 2.1 4.4-6.1',
           stroke: 'currentColor',
-          strokeWidth: 1.9,
+          strokeWidth: 1.8,
           strokeLinecap: 'round',
           strokeLinejoin: 'round',
         }),
-        h('g', { stroke: 'currentColor', strokeWidth: 1.15, strokeLinecap: 'round', fill: 'none' },
-          h('path', { d: 'M18 18l-3.7-1.8M18 18l3.9-1.2M18 18l-1.6 3.2' })),
-        h('circle', { cx: 18, cy: 18, r: 1.8, fill: 'currentColor' }),
-        h('circle', { cx: 14.3, cy: 16.2, r: 1.35, fill: 'currentColor' }),
-        h('circle', { cx: 21.9, cy: 16.8, r: 1.35, fill: 'currentColor' }),
-        h('circle', { cx: 16.4, cy: 21.2, r: 1.35, fill: 'currentColor' }));
+        h('circle', { cx: 24.2, cy: 14.7, r: 1.55, fill: 'currentColor' }));
     }
 
     function makeButton(ctx, t, getUrl, trackedTabs, rememberTab) {
