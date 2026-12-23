@@ -8,14 +8,14 @@ window.__ModuleLoader__.load({
     const FALLBACK_URL = 'http://127.0.0.1:9999';
 
     const DICTS = {
-      zh: { button: 'Hindsight 控制面板' },
-      en: { button: 'Hindsight dashboard' },
-      ja: { button: 'Hindsight ダッシュボード' },
-      es: { button: 'Panel de Hindsight' },
-      fr: { button: 'Tableau de bord Hindsight' },
-      de: { button: 'Hindsight-Dashboard' },
-      ru: { button: 'Панель Hindsight' },
-      pt: { button: 'Painel do Hindsight' },
+      zh: { button: 'Hindsight 控制面板', short: 'Hindsight' },
+      en: { button: 'Hindsight dashboard', short: 'Hindsight' },
+      ja: { button: 'Hindsight ダッシュボード', short: 'Hindsight' },
+      es: { button: 'Panel de Hindsight', short: 'Hindsight' },
+      fr: { button: 'Tableau de bord Hindsight', short: 'Hindsight' },
+      de: { button: 'Hindsight-Dashboard', short: 'Hindsight' },
+      ru: { button: 'Панель Hindsight', short: 'Hindsight' },
+      pt: { button: 'Painel do Hindsight', short: 'Hindsight' },
     };
 
     function Icon(props) {
@@ -23,7 +23,8 @@ window.__ModuleLoader__.load({
       return h('svg', {
         width: size,
         height: size,
-        viewBox: '0 0 36 36',
+        // Crop the glyph to its own bounds; the tile artwork in icon.svg includes padding.
+        viewBox: '6 6 24 24',
         fill: 'none',
         'aria-hidden': true,
         style: { display: 'block' },
@@ -33,12 +34,12 @@ window.__ModuleLoader__.load({
           h('path', { d: 'M19.2 7.9 22.4 9.4 21.0 12.7', strokeWidth: 2.8 }),
           h('path', { d: 'M18 13.2 14.7 21.2 22.2 20.1Z', strokeWidth: 1.7 })),
         h('circle', { cx: 18, cy: 13.2, r: 1.9, fill: 'currentColor' }),
-        h('circle', { cx: 14.7, cy: 21.2, r: 1.9, fill: 'currentColor' }),
+        h('circle', { cx: 14.7, cy: 21.2, r: 1.9, fill: props.accent || 'currentColor' }),
         h('circle', { cx: 22.2, cy: 20.1, r: 1.9, fill: 'currentColor' }));
     }
 
     function makeButton(ctx, t, getUrl) {
-      return function HindsightDashboardButton() {
+      return function HindsightDashboardButton({ wide }) {
         const open = () => {
           const target = getUrl();
           try {
@@ -58,17 +59,41 @@ window.__ModuleLoader__.load({
             display: 'inline-flex',
             alignItems: 'center',
             justifyContent: 'center',
-            width: 32,
+            gap: 7,
+            minWidth: 32,
             height: 32,
-            padding: 0,
+            padding: wide ? '0 8px 0 2px' : 0,
             border: 0,
             borderRadius: 8,
             background: 'transparent',
-            color: 'var(--dsw-alias-label-secondary)',
+            color: 'var(--dsw-alias-label-primary)',
             cursor: 'pointer',
             flex: '0 0 auto',
+            whiteSpace: 'nowrap',
+            font: 'inherit',
           },
-        }, h(Icon, { size: 18 }));
+        },
+          h('span', {
+            style: {
+              display: 'inline-flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              width: 28,
+              height: 28,
+              flex: '0 0 auto',
+              borderRadius: 8,
+              background: 'linear-gradient(135deg, #1E2A78 0%, #2B5FE3 52%, #24B8C7 100%)',
+              color: '#FFFFFF',
+            },
+          }, h(Icon, { size: 24, accent: '#FFD28B' })),
+          wide ? h('span', {
+            style: {
+              fontSize: 13,
+              fontWeight: 500,
+              lineHeight: 1,
+              color: 'var(--dsw-alias-label-primary)',
+            },
+          }, t('short')) : null);
       };
     }
 
