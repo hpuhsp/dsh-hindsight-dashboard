@@ -42,19 +42,25 @@ window.__ModuleLoader__.load({
       return h('svg', {
         width: size,
         height: size,
-        // Crop the glyph to its own bounds; the tile artwork in icon.svg includes padding.
-        viewBox: '6 6 24 24',
+        // The same eye-and-memory-nodes mark as icon.svg, cropped to the glyph.
+        viewBox: '4 8.5 28 19',
         fill: 'none',
         'aria-hidden': true,
         style: { display: 'block' },
       },
-        h('g', { stroke: 'currentColor', strokeLinecap: 'round', strokeLinejoin: 'round', fill: 'none' },
-          h('path', { d: 'M26.65 14.85A9.2 9.2 0 1 1 21.15 9.35', strokeWidth: 1.65 }),
-          h('path', { d: 'M19.2 7.9 22.4 9.4 21.0 12.7', strokeWidth: 1.65 }),
-          h('path', { d: 'M18 13.2 14.7 21.2 22.2 20.1Z', strokeWidth: 0.95 })),
-        h('circle', { cx: 18, cy: 13.2, r: 1.25, fill: 'currentColor' }),
-        h('circle', { cx: 14.7, cy: 21.2, r: 1.25, fill: props.accent || 'currentColor' }),
-        h('circle', { cx: 22.2, cy: 20.1, r: 1.25, fill: 'currentColor' }));
+        h('path', {
+          d: 'M5.6 18c2.5-4.9 7-7.6 12.4-7.6s9.9 2.7 12.4 7.6c-2.5 4.9-7 7.6-12.4 7.6S8.1 22.9 5.6 18Z',
+          stroke: 'currentColor',
+          strokeWidth: 1.9,
+          strokeLinecap: 'round',
+          strokeLinejoin: 'round',
+        }),
+        h('g', { stroke: 'currentColor', strokeWidth: 1.15, strokeLinecap: 'round', fill: 'none' },
+          h('path', { d: 'M18 18l-3.7-1.8M18 18l3.9-1.2M18 18l-1.6 3.2' })),
+        h('circle', { cx: 18, cy: 18, r: 1.8, fill: 'currentColor' }),
+        h('circle', { cx: 14.3, cy: 16.2, r: 1.35, fill: 'currentColor' }),
+        h('circle', { cx: 21.9, cy: 16.8, r: 1.35, fill: 'currentColor' }),
+        h('circle', { cx: 16.4, cy: 21.2, r: 1.35, fill: 'currentColor' }));
     }
 
     function makeButton(ctx, t, getUrl, trackedTabs, rememberTab) {
