@@ -62,7 +62,7 @@ dsh plugin --profile desktop add https://github.com/hpuhsp/dsh-hindsight-dashboa
 
 | 字段 | 默认 | 说明 |
 |---|---|---|
-| `apiUrl` | `http://127.0.0.1:9077` | 传给 Control Plane 的 Hindsight API 地址 |
+| `apiUrl` | `http://127.0.0.1:9077` | 传给 Control Plane 的 Hindsight API 地址；必须是不含账号密码的 http(s) URL |
 | `port` | `9999` | Control Plane 的本地监听端口（只绑定 `127.0.0.1`，不可改绑其它地址） |
 
 本版本不提供设置表单，也不开放 `hostname`/`0.0.0.0` 配置。插件自带只读路由 `GET /hindsight-dashboard/url` 供浏览器侧取地址（走 DSH 默认鉴权，无写接口）。
@@ -71,16 +71,17 @@ dsh plugin --profile desktop add https://github.com/hpuhsp/dsh-hindsight-dashboa
 
 - Control Plane 仅绑定 `127.0.0.1:9999`，不暴露到局域网。
 - Control Plane 作为插件自有依赖固定为 `1.4.1`，启动不使用 `npx`、不使用 `latest`。
-- 只停止**本插件自己启动的**子进程（Windows 用 `taskkill /PID /T /F` 清理自己的进程树）；端口上已有健康 Control Plane 就复用，否则遇到占用只记录 `port-busy`，不杀外部程序。
+- 只停止**本插件自己启动的**子进程（Windows 用 `taskkill /PID /T /F` 清理自己的进程树）；端口上已有 Control Plane 时，通过 `/api/health` 核对其连接的 API 地址一致才复用；地址不一致记录 `api-mismatch`，不打开错误控制台；端口被其他程序占用只记录 `port-busy`，不杀外部程序。
 - Host 只注册一条只读 `GET /hindsight-dashboard/url` 路由；没有 POST、没有配置写入接口。
-- 插件不读取/不打印 API Key 或 Token；日志在 `%USERPROFILE%\.hindsight\control-plane\control-plane.log`。
+- 不把 DSH 的完整环境变量传给 Control Plane 子进程，只传递启动所需变量以及 `HINDSIGHT_CP_*`；`apiUrl` 通过环境变量而非命令行传递，日志在 `%USERPROFILE%\.hindsight\control-plane\control-plane.log`。插件不读取或打印 API Key/Token。
 - 不要同时启用第三方同名插件 `dsh-hindsight-control-plane`：它也会管理 9999。
 
 ## 故障排查
 
 - **查看端口**：`Get-NetTCPConnection -LocalPort 9999 -State Listen | Select-Object LocalAddress,LocalPort,OwningProcess`；应只看到 `127.0.0.1:9999`。
 - **查看日志**：`Get-Content "$env:USERPROFILE\.hindsight\control-plane\control-plane.log" -Tail 60`。
-- **日志出现 `port-busy`**：9999 被非 Control Plane 程序占用。本插件不会替你结束它；请释放端口或修改 `port` 后重载插件。
+- **日志出现 `port-busy`**：9999 被非 Control Plane 程序占用，本插件不会替你结束它；请释放端口或修改 `port` 后重载插件。若日志出现 `api-mismatch`，说明 9999 上的 Control Plane 指向别的 Hindsight API；请让它指向配置的 `apiUrl` 或释放端口。
+- **点击后提示 Hindsight 控制面板当前不可用**：Host 返回了 `port-busy`、`api-mismatch`、`failed` 等状态，插件不会自动打开一个可能错误的本地服务；请按日志修复后重试。若提示正在获取地址，则 Host 路由尚未返回 URL，稍等再点即可。
 - **页面一直连不上 API**：检查 `http://127.0.0.1:9077/health` 是否 `healthy`；Control Plane 启动不依赖 daemon，但页面数据来自它，刷新即可。
 - **点击后提示是否打开系统浏览器**：内置 Browser 被禁用或当前没有可用的右侧栏 Session，这是回退路径；只有确认后才会打开系统默认浏览器，跟踪标签页失败不会误触发该路径。
 
