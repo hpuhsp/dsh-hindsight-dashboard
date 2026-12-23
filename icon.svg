@@ -1,14 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-  <rect width="64" height="64" rx="14" fill="#4F7CFF"/>
-  <g fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9">
-    <path d="M22 22 L42 20 M22 22 L18 43 M42 20 L46 43 M18 43 L46 43"/>
-    <path d="M42 20 L28 33 M28 33 L18 43 M28 33 L46 43"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" role="img" aria-label="Hindsight dashboard">
+  <defs>
+    <linearGradient id="dhd-tile" x1="3" y1="2" x2="33" y2="34" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1E2A78"/>
+      <stop offset="0.52" stop-color="#2B5FE3"/>
+      <stop offset="1" stop-color="#24B8C7"/>
+    </linearGradient>
+  </defs>
+  <rect width="36" height="36" rx="10" fill="url(#dhd-tile)"/>
+  <g fill="none" stroke="#FFFFFF" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M26.65 14.85A9.2 9.2 0 1 1 21.15 9.35" stroke-width="2.1"/>
+    <path d="M19.2 7.9 22.4 9.4 21.0 12.7" stroke-width="2.1"/>
+    <path d="M18 13.2 14.7 21.2 22.2 20.1Z" stroke-width="1.2"/>
   </g>
-  <g fill="#FFFFFF">
-    <circle cx="22" cy="22" r="4.6"/>
-    <circle cx="42" cy="20" r="4.6"/>
-    <circle cx="18" cy="43" r="4.6"/>
-    <circle cx="46" cy="43" r="4.6"/>
-    <circle cx="28" cy="33" r="4"/>
-  </g>
+  <circle cx="18" cy="13.2" r="1.55" fill="#FFFFFF"/>
+  <circle cx="14.7" cy="21.2" r="1.55" fill="#FFD28B"/>
+  <circle cx="22.2" cy="20.1" r="1.55" fill="#FFFFFF"/>
 </svg>

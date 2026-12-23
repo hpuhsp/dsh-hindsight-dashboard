@@ -23,21 +23,18 @@ window.__ModuleLoader__.load({
       return h('svg', {
         width: size,
         height: size,
-        viewBox: '0 0 24 24',
+        viewBox: '0 0 36 36',
         fill: 'none',
-        stroke: 'currentColor',
-        strokeWidth: 1.6,
-        strokeLinecap: 'round',
-        strokeLinejoin: 'round',
         'aria-hidden': true,
         style: { display: 'block' },
       },
-        h('path', { d: 'M6.5 8.5 L17.5 7.5 M6.5 8.5 L5.5 16.5 M17.5 7.5 L18.5 16.5 M5.5 16.5 L18.5 16.5 M17.5 7.5 L11.5 12.5 M11.5 12.5 L5.5 16.5 M11.5 12.5 L18.5 16.5' }),
-        h('circle', { cx: 6.5, cy: 8.5, r: 2.1, fill: 'currentColor', stroke: 'none' }),
-        h('circle', { cx: 17.5, cy: 7.5, r: 2.1, fill: 'currentColor', stroke: 'none' }),
-        h('circle', { cx: 5.5, cy: 16.5, r: 2.1, fill: 'currentColor', stroke: 'none' }),
-        h('circle', { cx: 18.5, cy: 16.5, r: 2.1, fill: 'currentColor', stroke: 'none' }),
-        h('circle', { cx: 11.5, cy: 12.5, r: 1.8, fill: 'currentColor', stroke: 'none' }));
+        h('g', { stroke: 'currentColor', strokeLinecap: 'round', strokeLinejoin: 'round', fill: 'none' },
+          h('path', { d: 'M26.65 14.85A9.2 9.2 0 1 1 21.15 9.35', strokeWidth: 2.8 }),
+          h('path', { d: 'M19.2 7.9 22.4 9.4 21.0 12.7', strokeWidth: 2.8 }),
+          h('path', { d: 'M18 13.2 14.7 21.2 22.2 20.1Z', strokeWidth: 1.7 })),
+        h('circle', { cx: 18, cy: 13.2, r: 1.9, fill: 'currentColor' }),
+        h('circle', { cx: 14.7, cy: 21.2, r: 1.9, fill: 'currentColor' }),
+        h('circle', { cx: 22.2, cy: 20.1, r: 1.9, fill: 'currentColor' }));
     }
 
     function makeButton(ctx, t, getUrl) {
