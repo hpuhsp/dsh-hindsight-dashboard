@@ -54,7 +54,7 @@ dsh plugin --profile desktop add https://github.com/hpuhsp/dsh-hindsight-dashboa
 3. 在页面里选择 bank（例如 `coding-agent::hermes-machine-swap`）→ 浏览记忆概览、Entities 与记忆图谱。
 4. 如果打开时页面还在启动，点 Browser 工具栏的刷新即可。
 
-如果内置 Browser 被禁用（Web profile 或对应行被关掉），按钮会退回系统浏览器打开同一地址。
+如果内置 Browser 被禁用（Web profile 或对应行被关掉），按钮会先弹出确认框；确认后才会改用系统默认浏览器打开同一地址，取消则不会打开。
 
 ## 配置（可选）
 
@@ -82,7 +82,7 @@ dsh plugin --profile desktop add https://github.com/hpuhsp/dsh-hindsight-dashboa
 - **查看日志**：`Get-Content "$env:USERPROFILE\.hindsight\control-plane\control-plane.log" -Tail 60`。
 - **日志出现 `port-busy`**：9999 被非 Control Plane 程序占用。本插件不会替你结束它；请释放端口或修改 `port` 后重载插件。
 - **页面一直连不上 API**：检查 `http://127.0.0.1:9077/health` 是否 `healthy`；Control Plane 启动不依赖 daemon，但页面数据来自它，刷新即可。
-- **点击后打开的是系统浏览器**：内置 Browser 被禁用或当前没有可用的右侧栏 Session，这是回退路径。
+- **点击后提示是否打开系统浏览器**：内置 Browser 被禁用或当前没有可用的右侧栏 Session，这是回退路径；只有确认后才会打开系统默认浏览器，跟踪标签页失败不会误触发该路径。
 
 ## 已知限制
 
