@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Hindsight dashboard",
+    "description": "Opens the Hindsight control plane in the DSH right-sidebar browser from a sidebar button."
+  }
+}

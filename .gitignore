@@ -1,0 +1,8 @@
+node_modules/
+.research/
+.research/pnpm-store/
+.research/npm-cache/
+*.tgz
+RECOMMENDATION-hindsight-control-plane-dsh-plugin.md
+research-hindsight-control-plane-dsh-plugin.md
+IMPLEMENTATION-dsh-hindsight-dashboard.md

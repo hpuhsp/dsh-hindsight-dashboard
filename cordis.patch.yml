@@ -1,0 +1,7 @@
+# dsh-hindsight-dashboard bundle: insert the Host launcher row.
+- insert:
+    - id: hindsight-dashboard
+      name: dsh-hindsight-dashboard
+      config:
+        apiUrl: http://127.0.0.1:9077
+        port: 9999
