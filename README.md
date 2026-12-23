@@ -9,7 +9,7 @@
 
 ## 特性
 
-- **一键进入控制面板** — 侧栏底部 Settings 旁出现节点/连线图标，悬停提示「Hindsight 控制面板」。
+- **一键进入控制面板** — 侧栏底部 Settings 旁出现 Hindsight 图标，悬停提示「Hindsight 控制面板」。
 - **使用 DSH 内置右侧栏 Browser** — 不是主面板 iframe，不打断当前会话；Browser 自带返回/刷新/地址栏，也能在右侧栏里切换标签页。
 - **同一会话只保留一个标签页** — 再次点击按钮会关闭本插件之前打开的标签页，并在同一位置重新打开（刷新）控制面板，不再不断新增浏览器标签页。
 - **自己启动并固定版本** — Control Plane 是插件自己的依赖，固定 `@vectorize-io/hindsight-control-plane@1.4.1`；无需全局 npm 包、桌面快捷方式或 npx。
@@ -50,7 +50,7 @@ dsh plugin --profile desktop add https://github.com/hpuhsp/dsh-hindsight-dashboa
 ## 使用
 
 1. 启动 DSH，等几秒让插件后台拉起 Control Plane（首次可能需要一点时间）。
-2. 点侧栏底部的节点/连线图标；右侧栏会打开 **Browser** 标签页，地址是 `http://127.0.0.1:9999`。
+2. 点侧栏底部的 Hindsight 图标；右侧栏会打开 **Browser** 标签页，地址是 `http://127.0.0.1:9999`。
 3. 在页面里选择 bank（例如 `coding-agent::hermes-machine-swap`）→ 浏览记忆概览、Entities 与记忆图谱。
 4. 如果打开时页面还在启动，点 Browser 工具栏的刷新即可。
 
@@ -112,7 +112,7 @@ lib/launcher.js    单实例启动器、状态与只清理自己子进程
 cordis.patch.yml   插入 Host 行
 locale/zh.json     插件中文标题与描述
 locale/en.json     插件英文标题与描述
-icon.svg           插件图标
+assets/icon-512.png  插件图标（Hindsight 主标 + 趋势线）
 assets/icon-180.png  市场卡片图标
 ```
 

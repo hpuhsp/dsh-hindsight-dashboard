@@ -23,12 +23,12 @@
   "dependencies": {
     "@vectorize-io/hindsight-control-plane": "1.4.1"
   },
-  "icon": "icon.svg",
+  "icon": "assets/icon-512.png",
   "exports": {
     ".": "./index.js",
     "./client": "./client.js",
     "./locale/*.json": "./locale/*.json",
-    "./icon": "./icon.svg",
+    "./icon": "./assets/icon-512.png",
     "./package.json": "./package.json"
   },
   "files": [
@@ -37,7 +37,7 @@
     "lib",
     "cordis.patch.yml",
     "locale/*.json",
-    "icon.svg",
+    "assets/icon-512.png",
     "assets/icon-180.png",
     "README.md",
     "LICENSE",
