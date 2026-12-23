@@ -49,12 +49,12 @@ window.__ModuleLoader__.load({
         style: { display: 'block' },
       },
         h('g', { stroke: 'currentColor', strokeLinecap: 'round', strokeLinejoin: 'round', fill: 'none' },
-          h('path', { d: 'M26.65 14.85A9.2 9.2 0 1 1 21.15 9.35', strokeWidth: 2.8 }),
-          h('path', { d: 'M19.2 7.9 22.4 9.4 21.0 12.7', strokeWidth: 2.8 }),
-          h('path', { d: 'M18 13.2 14.7 21.2 22.2 20.1Z', strokeWidth: 1.7 })),
-        h('circle', { cx: 18, cy: 13.2, r: 1.9, fill: 'currentColor' }),
-        h('circle', { cx: 14.7, cy: 21.2, r: 1.9, fill: props.accent || 'currentColor' }),
-        h('circle', { cx: 22.2, cy: 20.1, r: 1.9, fill: 'currentColor' }));
+          h('path', { d: 'M26.65 14.85A9.2 9.2 0 1 1 21.15 9.35', strokeWidth: 1.65 }),
+          h('path', { d: 'M19.2 7.9 22.4 9.4 21.0 12.7', strokeWidth: 1.65 }),
+          h('path', { d: 'M18 13.2 14.7 21.2 22.2 20.1Z', strokeWidth: 0.95 })),
+        h('circle', { cx: 18, cy: 13.2, r: 1.25, fill: 'currentColor' }),
+        h('circle', { cx: 14.7, cy: 21.2, r: 1.25, fill: props.accent || 'currentColor' }),
+        h('circle', { cx: 22.2, cy: 20.1, r: 1.25, fill: 'currentColor' }));
     }
 
     function makeButton(ctx, t, getUrl, trackedTabs, rememberTab) {
